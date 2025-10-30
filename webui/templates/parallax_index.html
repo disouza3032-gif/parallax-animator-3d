@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallax Animator 3D - Transforme Imagens em Vídeos Parallax</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='parallax_styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Transforme imagens estáticas em vídeos parallax 3D impressionantes para TikTok e Shorts">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="title-icon">🎬</span>
+                    Parallax Animator 3D
+                </h1>
+                <p class="app-subtitle">Transforme imagens estáticas em vídeos parallax 3D impressionantes</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">📁</div>
+                            <h3>Arraste sua imagem aqui</h3>
+                            <p>ou clique para selecionar</p>
+                            <div class="upload-formats">
+                                Suporta: JPG, PNG, WebP, BMP (máx. 20MB)
+                            </div>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                    
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">Enviando...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Image Preview Section -->
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <div class="preview-container">
+                    <div class="image-info">
+                        <h3>Imagem Carregada</h3>
+                        <div class="image-details" id="imageDetails"></div>
+                    </div>
+                    
+                    <div class="image-preview">
+                        <img id="imagePreview" alt="Preview da imagem">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="controls-section" id="controlsSection" style="display: none;">
+                <div class="controls-container">
+                    <h3>Configurações da Animação</h3>
+                    
+                    <div class="control-group">
+                        <label for="motionType">Tipo de Movimento:</label>
+                        <select id="motionType" class="control-select">
+                            <option value="zoom_parallax">🔍 Zoom Parallax</option>
+                            <option value="pan_left">⬅️ Pan Esquerda</option>
+                            <option value="pan_right">➡️ Pan Direita</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="qualityLevel">Qualidade:</label>
+                        <select id="qualityLevel" class="control-select">
+                            <option value="high">🎯 Alta (Recomendado)</option>
+                            <option value="medium">⚡ Média (Mais Rápido)</option>
+                        </select>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="previewBtn" class="btn btn-secondary">
+                            <span class="btn-icon">👁️</span>
+                            Visualizar Preview
+                        </button>
+                        <button id="generateBtn" class="btn btn-primary">
+                            <span class="btn-icon">🎬</span>
+                            Gerar Vídeo
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Animation Preview Section -->
+            <section class="animation-section" id="animationSection" style="display: none;">
+                <div class="animation-container">
+                    <h3>Preview da Animação</h3>
+                    <div class="animation-preview" id="animationPreview">
+                        <div class="animation-player">
+                            <canvas id="animationCanvas" width="300" height="533"></canvas>
+                            <div class="animation-controls">
+                                <button id="playPauseBtn" class="control-btn">▶️</button>
+                                <div class="animation-info" id="animationInfo"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing Section -->
+            <section class="processing-section" id="processingSection" style="display: none;">
+                <div class="processing-container">
+                    <div class="processing-animation">
+                        <div class="spinner"></div>
+                    </div>
+                    <h3>Processando Vídeo...</h3>
+                    <p id="processingStatus">Iniciando processamento...</p>
+                    <div class="processing-steps">
+                        <div class="step" id="step1">
+                            <span class="step-icon">🔍</span>
+                            <span class="step-text">Analisando imagem</span>
+                        </div>
+                        <div class="step" id="step2">
+                            <span class="step-icon">🧠</span>
+                            <span class="step-text">Gerando mapa de profundidade</span>
+                        </div>
+                        <div class="step" id="step3">
+                            <span class="step-icon">🎬</span>
+                            <span class="step-text">Criando animação parallax</span>
+                        </div>
+                        <div class="step" id="step4">
+                            <span class="step-icon">✨</span>
+                            <span class="step-text">Aplicando efeitos cinematográficos</span>
+                        </div>
+                        <div class="step" id="step5">
+                            <span class="step-icon">📹</span>
+                            <span class="step-text">Exportando vídeo</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-container">
+                    <div class="result-success">
+                        <div class="success-icon">🎉</div>
+                        <h3>Vídeo Gerado com Sucesso!</h3>
+                        <div class="result-info" id="resultInfo"></div>
+                        <div class="result-actions">
+                            <button id="downloadBtn" class="btn btn-primary">
+                                <span class="btn-icon">⬇️</span>
+                                Download do Vídeo
+                            </button>
+                            <button id="newVideoBtn" class="btn btn-secondary">
+                                <span class="btn-icon">🔄</span>
+                                Criar Novo Vídeo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-container">
+                    <div class="error-icon">❌</div>
+                    <h3>Ops! Algo deu errado</h3>
+                    <p id="errorMessage"></p>
+                    <button id="retryBtn" class="btn btn-secondary">
+                        <span class="btn-icon">🔄</span>
+                        Tentar Novamente
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>© 2024 Parallax Animator 3D - Transforme suas imagens em vídeos incríveis</p>
+                <div class="footer-links">
+                    <a href="#" onclick="showAbout()">Sobre</a>
+                    <a href="#" onclick="showHelp()">Ajuda</a>
+                    <a href="/healthz" target="_blank">Status</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast" style="display: none;">
+        <div class="toast-content">
+            <span class="toast-icon" id="toastIcon"></span>
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Sobre o Parallax Animator 3D</h3>
+                <button class="modal-close" onclick="closeModal('aboutModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>O Parallax Animator 3D é uma ferramenta avançada que transforma imagens estáticas em vídeos parallax 3D impressionantes, perfeitos para TikTok, Instagram Reels e YouTube Shorts.</p>
+                
+                <h4>Características:</h4>
+                <ul>
+                    <li>🧠 IA para estimativa de profundidade (Depth Anything V2)</li>
+                    <li>🎬 Múltiplos tipos de animação parallax</li>
+                    <li>✨ Efeitos cinematográficos automáticos</li>
+                    <li>📱 Otimizado para redes sociais (9:16)</li>
+                    <li>🚀 Processamento otimizado e cache inteligente</li>
+                </ul>
+
+                <h4>Formatos Suportados:</h4>
+                <p>Entrada: JPG, PNG, WebP, BMP<br>
+                Saída: MP4 (1080x1920, 30fps, 5s)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="helpModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Como Usar</h3>
+                <button class="modal-close" onclick="closeModal('helpModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>Passo a Passo:</h4>
+                <ol>
+                    <li><strong>Upload:</strong> Arraste ou selecione uma imagem (máx. 20MB)</li>
+                    <li><strong>Configuração:</strong> Escolha o tipo de movimento e qualidade</li>
+                    <li><strong>Preview:</strong> Visualize uma prévia da animação</li>
+                    <li><strong>Geração:</strong> Clique em "Gerar Vídeo" e aguarde</li>
+                    <li><strong>Download:</strong> Baixe seu vídeo parallax 3D</li>
+                </ol>
+
+                <h4>Dicas:</h4>
+                <ul>
+                    <li>🖼️ Use imagens com boa definição e contraste</li>
+                    <li>🎯 Imagens com objetos em diferentes profundidades funcionam melhor</li>
+                    <li>⚡ Qualidade "Média" é mais rápida para testes</li>
+                    <li>📱 Vídeos são otimizados para formato vertical (9:16)</li>
+                </ul>
+
+                <h4>Tipos de Movimento:</h4>
+                <ul>
+                    <li><strong>Zoom Parallax:</strong> Zoom progressivo com efeito de profundidade</li>
+                    <li><strong>Pan Esquerda/Direita:</strong> Movimento lateral com parallax</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='parallax_app.js') }}"></script>
+</body>
+</html>
